@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>ห้องเรียนออนไลน์ครูพี — AI Smart Classroom</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M20 48V16h16c8.2 0 13 4.4 13 11.2 0 6.8-4.8 11.3-13 11.3h-8.5V48H20zm7.5-15.8h7.8c3.8 0 6-1.9 6-5s-2.2-5-6-5h-7.8v10z' fill='url(%23g)'/%3E%3Ccircle cx='35' cy='27.2' r='3' fill='%23fde68a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -153,14 +154,15 @@
       gap: 0.75rem;
     }
     .brand-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 13px;
-      background: var(--aurora);
+      background: linear-gradient(145deg, #0b142b 0%, #1a1f3c 100%);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
       display: grid;
       place-items: center;
       color: #fff;
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.38);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35), inset 0 0 14px rgba(99, 102, 241, 0.28);
       flex-shrink: 0;
     }
     .brand-title {
@@ -866,10 +868,23 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pLogoGrad" x1="12" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="52%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#c084fc" />
+              </linearGradient>
+              <linearGradient id="pAccentGrad" x1="20" y1="14" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#bae6fd" />
+              </linearGradient>
+            </defs>
+            <path d="M16 52V14C16 12.9 16.9 12 18 12H35.5C45.2 12 51 17.4 51 25.5C51 33.6 45.2 39 35.5 39H26V47.5L16 52Z" fill="url(#pLogoGrad)" />
+            <path d="M26 20.5V30.5H34.8C39.2 30.5 41.8 28.5 41.8 25.5C41.8 22.5 39.2 20.5 34.8 20.5H26Z" fill="#0b142b" />
+            <path d="M18 12H35.5C44.8 12 50.6 17.1 51 24.8C49.6 19.2 44.1 15.5 35.8 15.5H20V50.2L16 52V14C16 12.9 16.9 12 18 12Z" fill="url(#pAccentGrad)" fill-opacity="0.35" />
+            <circle cx="34.5" cy="25.5" r="3.4" fill="#fde68a" />
+            <circle cx="51" cy="14" r="2.5" fill="#22d3ee" />
           </svg>
         </div>
         <div>
@@ -933,9 +948,6 @@
     // ตั้งค่าเริ่มต้น URL ของ Google Apps Script Web App (วาง URL เพื่อฝังถาวรในไฟล์)
     // =========================================================================
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwW4c0oaxkndXWm85tkgN3xlpms_Mj3KzrVJUlcFjnF2rcKJZ1Qa_jhlp4yPyP5nb67/exec";
-
-    // โค้ด Code.gs ฉบับสมบูรณ์สำหรับคัดลอกไปติดตั้งใน Google Apps Script
-    const EMBEDDED_CODE_GS = "/**\n * ห้องเรียนออนไลน์ครูพี — AI Smart Classroom (Backend: Google Apps Script)\n * เวอร์ชัน: Production-Ready 2-Way Sync (Google Sheets + Google Drive)\n *\n * วิธีติดตั้ง:\n * 1. สร้าง Google Sheets ใหม่ -> เมนู ส่วนขยาย (Extensions) -> Apps Script\n * 2. วางโค้ดนี้ทั้งหมดแทนที่โค้ดเดิม แล้วกดบันทึก (Ctrl+S)\n * 3. กด ทำให้ใช้งานได้ (Deploy) -> การทำให้ใช้งานได้รายการใหม่ (New deployment)\n * 4. เลือกประเภท: เว็บแอป (Web app)\n *    - ดำเนินการในฐานะ (Execute as): ฉัน (Me)\n *    - ผู้ที่มีสิทธิ์เข้าถึง (Who has access): ทุกคน (Anyone)\n * 5. กด ทำให้ใช้งานได้ และคัดลอก Web App URL ไปวางในแท็บ 4 ของหน้าหลังบ้านครูพี\n */\n\nvar SHEET_SCHEMAS = {\n  Students: ['StudentId', 'ClassRoom', 'StudentNo', 'StudentName', 'Passcode'],\n  Timetable: ['PeriodId', 'ClassRoom', 'DayIndex', 'PeriodNo', 'TimeRange', 'Subject', 'Topic', 'Homework', 'Materials'],\n  Lessons: ['LessonId', 'ClassRoom', 'Subject', 'HourNo', 'Duration', 'Title', 'Status', 'DueDate', 'MinStudySec', 'DataJSON'],\n  Announcements: ['Key', 'Value', 'UpdatedAt'],\n  Student_Progress: ['StudentId', 'LessonId', 'Timestamp', 'StudentName', 'StudentNo', 'ClassRoom', 'LessonTitle', 'PreTestScore', 'PostTestScore', 'ProgressPct', 'QuizPassed', 'StateJSON'],\n  Submissions: ['StudentId', 'LessonId', 'Timestamp', 'StudentName', 'StudentNo', 'ClassRoom', 'AnswerText', 'FileUrl', 'DriveFileId', 'IsLate', 'TeacherStars', 'TeacherFeedback'],\n  Certificates: ['CertId', 'IssuedAt', 'StudentId', 'StudentName', 'StudentNo', 'ClassRoom', 'LessonId', 'LessonTitle'],\n  Questions_QA: ['QuestionId', 'Timestamp', 'StudentId', 'StudentName', 'ClassRoom', 'LessonId', 'QuestionText', 'TeacherReply', 'RepliedAt', 'IsPublic']\n};\n\nvar DRIVE_FOLDER_NAME = 'KruPee_Student_Submissions';\nvar DEFAULT_ADMIN_PIN = '1234';\n\n/**\n * ส่งคืน JSON Response มาตรฐานเสมอ\n */\nfunction jsonOut(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\n/**\n * ป้องกัน Formula Injection ใน Google Sheets\n */\nfunction sanitizeCell(val) {\n  if (val === null || val === undefined) return '';\n  if (typeof val === 'number' || typeof val === 'boolean') return val;\n  var s = String(val);\n  if (/^[\\t\\r\\n]*[=+\\-@]/.test(s)) {\n    return \"'\" + s;\n  }\n  return s;\n}\n\n/**\n * แปลงค่าจากเซลล์เป็นข้อความที่ปลอดภัยและไม่เพี้ยนรูปแบบวันที่\n */\nfunction cellToStr(val) {\n  if (val === null || val === undefined) return '';\n  if (val instanceof Date) {\n    return Utilities.formatDate(val, 'Asia/Bangkok', 'yyyy-MM-dd');\n  }\n  return String(val);\n}\n\n/**\n * เวลาปัจจุบันในรูปแบบ ISO พร้อมโซนเวลาไทย (+07:00)\n */\nfunction nowIso() {\n  return Utilities.formatDate(new Date(), 'Asia/Bangkok', \"yyyy-MM-dd'T'HH:mm:ss'+07:00'\");\n}\n\n/**\n * ตรวจสอบว่าเลยกำหนดส่งงานหรือยัง (ตัดรอบ 23:59:59 น. เวลาไทย UTC+7)\n */\nfunction isLateThailand(dueDateStr) {\n  var d = String(dueDateStr || '').trim();\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(d)) return false;\n  var cutoffMs = new Date(d + 'T23:59:59+07:00').getTime();\n  if (isNaN(cutoffMs)) return false;\n  return Date.now() > cutoffMs;\n}\n\n/**\n * สร้างหรือตรวจเช็กชีตทั้ง 8 แท็บอัตโนมัติ\n */\nfunction ensureSheets(ss) {\n  var names = Object.keys(SHEET_SCHEMAS);\n  for (var i = 0; i < names.length; i++) {\n    var name = names[i];\n    var headers = SHEET_SCHEMAS[name];\n    var sheet = ss.getSheetByName(name);\n    if (!sheet) {\n      sheet = ss.insertSheet(name);\n    }\n    if (sheet.getLastRow() === 0) {\n      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);\n      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');\n      sheet.setFrozenRows(1);\n    }\n  }\n}\n\n/**\n * อ่านข้อมูลทั้งหมดในชีตเป็นอาร์เรย์ของ Object ตาม Header\n */\nfunction readSheetObjects(ss, sheetName) {\n  var sheet = ss.getSheetByName(sheetName);\n  if (!sheet || sheet.getLastRow() < 2) return [];\n  var headers = SHEET_SCHEMAS[sheetName];\n  var lastRow = sheet.getLastRow();\n  var values = sheet.getRange(2, 1, lastRow - 1, headers.length).getValues();\n  var displayValues = sheet.getRange(2, 1, lastRow - 1, headers.length).getDisplayValues();\n  var out = [];\n  for (var r = 0; r < values.length; r++) {\n    var row = values[r];\n    var disp = displayValues[r];\n    var obj = { _row: r + 2 };\n    var hasAny = false;\n    for (var c = 0; c < headers.length; c++) {\n      var h = headers[c];\n      var v = row[c];\n      if (v !== '' && v !== null && v !== undefined) hasAny = true;\n      if (h === 'DueDate') {\n        obj[h] = cellToStr(v);\n      } else if (h === 'Passcode' || h === 'StudentId' || h === 'LessonId' || h === 'CertId' || h === 'QuestionId' || h === 'PeriodId' || h === 'TimeRange') {\n        obj[h] = disp[c] !== undefined ? String(disp[c]) : cellToStr(v);\n      } else if (v instanceof Date) {\n        obj[h] = Utilities.formatDate(v, 'Asia/Bangkok', \"yyyy-MM-dd'T'HH:mm:ss'+07:00'\");\n      } else {\n        obj[h] = v === null || v === undefined ? '' : v;\n      }\n    }\n    if (hasAny) out.push(obj);\n  }\n  return out;\n}\n\n/**\n * เขียนข้อมูลทับทั้งชีต (ใช้สำหรับตารางหลักที่ครูเผยแพร่)\n */\nfunction rewriteSheet(ss, sheetName, rowsMatrix, textColIndexes) {\n  var sheet = ss.getSheetByName(sheetName);\n  var headers = SHEET_SCHEMAS[sheetName];\n  var maxRows = sheet.getMaxRows();\n  if (maxRows > 1) {\n    sheet.getRange(2, 1, maxRows - 1, headers.length).clearContent();\n  }\n  if (!rowsMatrix || rowsMatrix.length === 0) return;\n\n  var sanitized = [];\n  for (var r = 0; r < rowsMatrix.length; r++) {\n    var line = [];\n    for (var c = 0; c < headers.length; c++) {\n      line.push(sanitizeCell(rowsMatrix[r][c]));\n    }\n    sanitized.push(line);\n  }\n\n  var targetRange = sheet.getRange(2, 1, sanitized.length, headers.length);\n  if (textColIndexes && textColIndexes.length > 0) {\n    for (var t = 0; t < textColIndexes.length; t++) {\n      var colIdx = textColIndexes[t];\n      sheet.getRange(2, colIdx, sanitized.length, 1).setNumberFormat('@');\n    }\n  }\n  targetRange.setValues(sanitized);\n}\n\n/**\n * ดึงค่า Announcements เป็น Key-Value Map\n */\nfunction getAnnouncementsMap(ss) {\n  var rows = readSheetObjects(ss, 'Announcements');\n  var map = {\n    announcement: '',\n    passcodeRequired: false,\n    updatedAt: ''\n  };\n  for (var i = 0; i < rows.length; i++) {\n    var k = String(rows[i].Key || '').trim();\n    var v = String(rows[i].Value || '');\n    if (k === 'passcodeRequired') {\n      map.passcodeRequired = (v.toLowerCase() === 'true');\n    } else if (k) {\n      map[k] = v;\n    }\n    if (rows[i].UpdatedAt) {\n      map.updatedAt = String(rows[i].UpdatedAt);\n    }\n  }\n  return map;\n}\n\n/**\n * อ่านและตรวจสอบรหัส PIN ของครูจาก PropertiesService\n */\nfunction getAdminPin() {\n  var props = PropertiesService.getScriptProperties();\n  return String(props.getProperty('ADMIN_PIN') || DEFAULT_ADMIN_PIN);\n}\n\nfunction verifyAdminPin(pin) {\n  return String(pin || '').trim() === getAdminPin();\n}\n\n/**\n * ตรวจสอบตัวตนนักเรียน (รวมโหมดบังคับ Passcode)\n */\nfunction verifyStudentAuth(ss, studentId, passcode) {\n  var id = String(studentId || '').trim();\n  if (!id) {\n    return { ok: false, code: 'MISSING_ID', message: 'กรุณาระบุรหัสประจำตัวนักเรียน' };\n  }\n  var students = readSheetObjects(ss, 'Students');\n  var found = null;\n  for (var i = 0; i < students.length; i++) {\n    if (String(students[i].StudentId || '').trim() === id) {\n      found = students[i];\n      break;\n    }\n  }\n  if (!found) {\n    return { ok: false, code: 'STUDENT_NOT_FOUND', message: 'ไม่พบรายชื่อนักเรียนในระบบ' };\n  }\n  var settings = getAnnouncementsMap(ss);\n  if (settings.passcodeRequired) {\n    var expected = String(found.Passcode || '').trim();\n    if (!expected) {\n      return { ok: false, code: 'NO_PASSCODE', message: 'ยังไม่ได้ตั้งรหัส โปรดติดต่อครูพี' };\n    }\n    if (String(passcode || '').trim() !== expected) {\n      return { ok: false, code: 'INVALID_PASSCODE', message: 'รหัสยืนยันตัวตนไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง' };\n    }\n  }\n  return { ok: true, student: found };\n}\n\n/**\n * แปลงแถวจากชีต Lessons เป็น Object สมบูรณ์\n */\nfunction hydrateLessonRow(row) {\n  var parsed = {};\n  try {\n    if (row.DataJSON) parsed = JSON.parse(String(row.DataJSON));\n  } catch (_) {\n    parsed = {};\n  }\n  return {\n    lessonId: String(row.LessonId || ''),\n    classRoom: String(row.ClassRoom || 'ทุกชั้น'),\n    subject: String(row.Subject || ''),\n    hourNo: Number(row.HourNo) || 1,\n    duration: String(row.Duration || ''),\n    title: String(row.Title || ''),\n    status: String(row.Status || 'Published'),\n    dueDate: String(row.DueDate || ''),\n    minStudySec: Number(row.MinStudySec) || 0,\n    objectives: Array.isArray(parsed.objectives) ? parsed.objectives : [],\n    content: String(parsed.content || ''),\n    keyTakeaways: String(parsed.keyTakeaways || ''),\n    mediaUrl: String(parsed.mediaUrl || ''),\n    worksheetUrl: String(parsed.worksheetUrl || ''),\n    enablePreTest: Boolean(parsed.enablePreTest),\n    enableSubmission: parsed.enableSubmission !== false,\n    passScore: Number(parsed.passScore) > 0 ? Number(parsed.passScore) : 70,\n    questions: Array.isArray(parsed.questions) ? parsed.questions : []\n  };\n}\n\n/**\n * ลบ property ภายใน (_row) ก่อนส่งออกเป็น JSON\n */\nfunction stripInternal(obj) {\n  var copy = {};\n  var keys = Object.keys(obj);\n  for (var i = 0; i < keys.length; i++) {\n    if (keys[i] !== '_row') copy[keys[i]] = obj[keys[i]];\n  }\n  return copy;\n}\n\n/**\n * HTTP GET: เฉพาะข้อมูลสาธารณะ (ไม่ส่ง Passcode และไม่ส่งบทเรียน Draft)\n */\nfunction doGet(e) {\n  try {\n    var action = (e && e.parameter && e.parameter.action) ? String(e.parameter.action) : 'get_all';\n\n    if (action === 'ping') {\n      return jsonOut({\n        status: 'ok',\n        message: 'เชื่อมต่อห้องเรียนออนไลน์ครูพีสำเร็จ',\n        serverTime: nowIso()\n      });\n    }\n\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    ensureSheets(ss);\n\n    if (action === 'verify_cert') {\n      var certId = String((e && e.parameter && e.parameter.certId) || '').trim().toUpperCase();\n      if (!certId) {\n        return jsonOut({ status: 'ok', valid: false, certificate: null });\n      }\n      var certs = readSheetObjects(ss, 'Certificates');\n      var match = null;\n      for (var c = 0; c < certs.length; c++) {\n        if (String(certs[c].CertId || '').trim().toUpperCase() === certId) {\n          match = stripInternal(certs[c]);\n          break;\n        }\n      }\n      return jsonOut({ status: 'ok', valid: Boolean(match), certificate: match });\n    }\n\n    // default: action === 'get_all'\n    var rawStudents = readSheetObjects(ss, 'Students');\n    var publicStudents = [];\n    for (var s = 0; s < rawStudents.length; s++) {\n      publicStudents.push({\n        StudentId: String(rawStudents[s].StudentId || ''),\n        ClassRoom: String(rawStudents[s].ClassRoom || ''),\n        StudentNo: Number(rawStudents[s].StudentNo) || (s + 1),\n        StudentName: String(rawStudents[s].StudentName || '')\n      });\n    }\n\n    var rawTimetable = readSheetObjects(ss, 'Timetable');\n    var timetable = [];\n    for (var t = 0; t < rawTimetable.length; t++) {\n      timetable.push(stripInternal(rawTimetable[t]));\n    }\n\n    var rawLessons = readSheetObjects(ss, 'Lessons');\n    var publicLessons = [];\n    for (var l = 0; l < rawLessons.length; l++) {\n      var st = String(rawLessons[l].Status || 'Published');\n      if (st !== 'Draft') {\n        publicLessons.push(hydrateLessonRow(rawLessons[l]));\n      }\n    }\n\n    var announcements = getAnnouncementsMap(ss);\n\n    var rawQA = readSheetObjects(ss, 'Questions_QA');\n    var publicQuestions = [];\n    for (var q = 0; q < rawQA.length; q++) {\n      var isPub = rawQA[q].IsPublic === true || String(rawQA[q].IsPublic).toLowerCase() === 'true';\n      if (isPub) {\n        publicQuestions.push(stripInternal(rawQA[q]));\n      }\n    }\n\n    return jsonOut({\n      status: 'ok',\n      students: publicStudents,\n      timetable: timetable,\n      lessons: publicLessons,\n      announcements: announcements,\n      publicQuestions: publicQuestions\n    });\n  } catch (err) {\n    return jsonOut({\n      status: 'error',\n      message: err && err.message ? err.message : 'เกิดข้อผิดพลาดในการอ่านข้อมูล'\n    });\n  }\n}\n\n/**\n * HTTP POST: รับคำสั่งเขียนข้อมูลและยืนยันตัวตน (LockService + try/catch/finally)\n */\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  if (!lock.tryLock(15000)) {\n    return jsonOut({\n      status: 'error',\n      message: 'ระบบกำลังบันทึกข้อมูลจำนวนมาก กรุณารอสักครู่แล้วกดลองใหม่อีกครั้ง'\n    });\n  }\n\n  try {\n    if (!e || !e.postData || !e.postData.contents) {\n      return jsonOut({ status: 'error', message: 'ไม่พบข้อมูลคำขอ (Empty Body)' });\n    }\n\n    var body = JSON.parse(e.postData.contents);\n    var type = String(body.type || '').trim();\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    ensureSheets(ss);\n\n    // 1) Student Login & Personal Data Fetch\n    if (type === 'student_login') {\n      var authLogin = verifyStudentAuth(ss, body.studentId, body.passcode);\n      if (!authLogin.ok) {\n        return jsonOut({ status: 'error', code: authLogin.code, message: authLogin.message });\n      }\n      var sid = String(authLogin.student.StudentId);\n\n      var allProg = readSheetObjects(ss, 'Student_Progress');\n      var myProg = [];\n      for (var p = 0; p < allProg.length; p++) {\n        if (String(allProg[p].StudentId) === sid) myProg.push(stripInternal(allProg[p]));\n      }\n\n      var allSubs = readSheetObjects(ss, 'Submissions');\n      var mySubs = [];\n      for (var sb = 0; sb < allSubs.length; sb++) {\n        if (String(allSubs[sb].StudentId) === sid) mySubs.push(stripInternal(allSubs[sb]));\n      }\n\n      var allCerts = readSheetObjects(ss, 'Certificates');\n      var myCerts = [];\n      for (var ct = 0; ct < allCerts.length; ct++) {\n        if (String(allCerts[ct].StudentId) === sid) myCerts.push(stripInternal(allCerts[ct]));\n      }\n\n      var allQA = readSheetObjects(ss, 'Questions_QA');\n      var myQA = [];\n      for (var q = 0; q < allQA.length; q++) {\n        var isPub = allQA[q].IsPublic === true || String(allQA[q].IsPublic).toLowerCase() === 'true';\n        if (String(allQA[q].StudentId) === sid || isPub) {\n          myQA.push(stripInternal(allQA[q]));\n        }\n      }\n\n      return jsonOut({\n        status: 'ok',\n        student: {\n          StudentId: String(authLogin.student.StudentId),\n          ClassRoom: String(authLogin.student.ClassRoom),\n          StudentNo: Number(authLogin.student.StudentNo) || 1,\n          StudentName: String(authLogin.student.StudentName)\n        },\n        progress: myProg,\n        submissions: mySubs,\n        certificates: myCerts,\n        myQuestions: myQA\n      });\n    }\n\n    // 2) Admin Commands (Require Server PIN)\n    var adminTypes = {\n      get_admin_data: true,\n      sync_roster: true,\n      sync_timetable: true,\n      sync_lessons: true,\n      sync_announcements: true,\n      teacher_feedback: true,\n      reply_question: true,\n      change_pin: true\n    };\n\n    if (adminTypes[type]) {\n      if (!verifyAdminPin(body.adminPin)) {\n        return jsonOut({ status: 'error', code: 'INVALID_PIN', message: 'Invalid PIN: รหัส PIN ครูไม่ถูกต้อง' });\n      }\n\n      if (type === 'get_admin_data') {\n        var stRows = readSheetObjects(ss, 'Students').map(stripInternal);\n        var ttRows = readSheetObjects(ss, 'Timetable').map(stripInternal);\n        var lsRows = readSheetObjects(ss, 'Lessons').map(hydrateLessonRow);\n        var annMap = getAnnouncementsMap(ss);\n        var prRows = readSheetObjects(ss, 'Student_Progress').map(stripInternal);\n        var subRows = readSheetObjects(ss, 'Submissions').map(stripInternal);\n        var certRows = readSheetObjects(ss, 'Certificates').map(stripInternal);\n        var qaRows = readSheetObjects(ss, 'Questions_QA').map(stripInternal);\n        return jsonOut({\n          status: 'ok',\n          students: stRows,\n          timetable: ttRows,\n          lessons: lsRows,\n          announcements: annMap,\n          progress: prRows,\n          submissions: subRows,\n          certificates: certRows,\n          questions: qaRows\n        });\n      }\n\n      if (type === 'sync_roster') {\n        var incomingStudents = Array.isArray(body.students) ? body.students : [];\n        var usedIds = {};\n        var seq = 1;\n        var normalizedStudents = [];\n        var matrixS = [];\n        for (var i = 0; i < incomingStudents.length; i++) {\n          var itemS = incomingStudents[i] || {};\n          var stuId = String(itemS.StudentId || '').trim();\n          while (!stuId || usedIds[stuId]) {\n            stuId = 'STU-' + ('000' + seq).slice(-3);\n            seq++;\n          }\n          usedIds[stuId] = true;\n          var cls = String(itemS.ClassRoom || '').trim();\n          var no = Number(itemS.StudentNo) || (i + 1);\n          var nm = String(itemS.StudentName || '').trim();\n          var pc = String(itemS.Passcode || '').trim();\n          if (!nm || !cls) continue;\n          normalizedStudents.push({\n            StudentId: stuId,\n            ClassRoom: cls,\n            StudentNo: no,\n            StudentName: nm,\n            Passcode: pc\n          });\n          matrixS.push([stuId, cls, no, nm, pc]);\n        }\n        rewriteSheet(ss, 'Students', matrixS, [1, 2, 5]);\n        return jsonOut({ status: 'ok', count: matrixS.length, students: normalizedStudents });\n      }\n\n      if (type === 'sync_timetable') {\n        var incomingTT = Array.isArray(body.timetable) ? body.timetable : [];\n        var matrixT = [];\n        for (var ti = 0; ti < incomingTT.length; ti++) {\n          var p = incomingTT[ti] || {};\n          matrixT.push([\n            String(p.PeriodId || ('TT-' + (ti + 1))),\n            String(p.ClassRoom || 'ทุกชั้น'),\n            Number(p.DayIndex) || 1,\n            Number(p.PeriodNo) || 1,\n            String(p.TimeRange || ''),\n            String(p.Subject || ''),\n            String(p.Topic || ''),\n            String(p.Homework || ''),\n            String(p.Materials || '')\n          ]);\n        }\n        rewriteSheet(ss, 'Timetable', matrixT, [1, 2, 5]);\n        return jsonOut({ status: 'ok', count: matrixT.length });\n      }\n\n      if (type === 'sync_lessons') {\n        var incomingL = Array.isArray(body.lessons) ? body.lessons : [];\n        var matrixL = [];\n        for (var li = 0; li < incomingL.length; li++) {\n          var lsn = incomingL[li] || {};\n          var dataJson = JSON.stringify({\n            objectives: Array.isArray(lsn.objectives) ? lsn.objectives : [],\n            content: String(lsn.content || ''),\n            keyTakeaways: String(lsn.keyTakeaways || ''),\n            mediaUrl: String(lsn.mediaUrl || ''),\n            worksheetUrl: String(lsn.worksheetUrl || ''),\n            enablePreTest: Boolean(lsn.enablePreTest),\n            enableSubmission: lsn.enableSubmission !== false,\n            passScore: Number(lsn.passScore) > 0 ? Number(lsn.passScore) : 70,\n            questions: Array.isArray(lsn.questions) ? lsn.questions : []\n          });\n          matrixL.push([\n            String(lsn.lessonId || ('LSN-' + (li + 1))),\n            String(lsn.classRoom || 'ทุกชั้น'),\n            String(lsn.subject || ''),\n            Number(lsn.hourNo) || 1,\n            String(lsn.duration || ''),\n            String(lsn.title || ''),\n            String(lsn.status || 'Published'),\n            String(lsn.dueDate || ''),\n            Number(lsn.minStudySec) || 0,\n            dataJson\n          ]);\n        }\n        rewriteSheet(ss, 'Lessons', matrixL, [1, 2, 8]);\n        return jsonOut({ status: 'ok', count: matrixL.length });\n      }\n\n      if (type === 'sync_announcements') {\n        var ann = body.announcements || {};\n        var ts = nowIso();\n        var annSheet = ss.getSheetByName('Announcements');\n        var existingAnn = readSheetObjects(ss, 'Announcements');\n        var keys = Object.keys(ann);\n        for (var ak = 0; ak < keys.length; ak++) {\n          var key = String(keys[ak]);\n          var val = String(ann[key] === undefined || ann[key] === null ? '' : ann[key]);\n          var foundRow = -1;\n          for (var ar = 0; ar < existingAnn.length; ar++) {\n            if (String(existingAnn[ar].Key) === key) {\n              foundRow = existingAnn[ar]._row;\n              break;\n            }\n          }\n          var rowData = [sanitizeCell(key), sanitizeCell(val), ts];\n          if (foundRow > 0) {\n            annSheet.getRange(foundRow, 1, 1, 3).setValues([rowData]);\n          } else {\n            annSheet.appendRow(rowData);\n          }\n        }\n        return jsonOut({ status: 'ok', updatedAt: ts });\n      }\n\n      if (type === 'teacher_feedback') {\n        var fStudentId = String(body.studentId || '').trim();\n        var fLessonId = String(body.lessonId || '').trim();\n        var stars = Math.max(0, Math.min(5, Number(body.stars) || 0));\n        var feedback = String(body.feedback || '');\n        var subSheet = ss.getSheetByName('Submissions');\n        var subs = readSheetObjects(ss, 'Submissions');\n        var targetRow = -1;\n        for (var si = 0; si < subs.length; si++) {\n          if (String(subs[si].StudentId) === fStudentId && String(subs[si].LessonId) === fLessonId) {\n            targetRow = subs[si]._row;\n            break;\n          }\n        }\n        if (targetRow < 0) {\n          var stListF = readSheetObjects(ss, 'Students');\n          var stuF = null;\n          for (var sf = 0; sf < stListF.length; sf++) {\n            if (String(stListF[sf].StudentId) === fStudentId) {\n              stuF = stListF[sf];\n              break;\n            }\n          }\n          if (!stuF) {\n            return jsonOut({ status: 'error', message: 'ไม่พบข้อมูลนักเรียนคนนี้ในระบบ' });\n          }\n          subSheet.appendRow([\n            sanitizeCell(fStudentId),\n            sanitizeCell(fLessonId),\n            nowIso(),\n            sanitizeCell(stuF.StudentName),\n            Number(stuF.StudentNo) || 1,\n            sanitizeCell(stuF.ClassRoom),\n            '',\n            '',\n            '',\n            false,\n            stars,\n            sanitizeCell(feedback)\n          ]);\n        } else {\n          subSheet.getRange(targetRow, 11, 1, 2).setValues([[stars, sanitizeCell(feedback)]]);\n        }\n        return jsonOut({ status: 'ok', stars: stars, feedback: feedback });\n      }\n\n      if (type === 'reply_question') {\n        var qId = String(body.questionId || '').trim();\n        var replyText = String(body.reply || '');\n        var isPubFlag = Boolean(body.isPublic);\n        var qaSheet = ss.getSheetByName('Questions_QA');\n        var qas = readSheetObjects(ss, 'Questions_QA');\n        var qRow = -1;\n        for (var qi = 0; qi < qas.length; qi++) {\n          if (String(qas[qi].QuestionId) === qId) {\n            qRow = qas[qi]._row;\n            break;\n          }\n        }\n        if (qRow < 0) {\n          return jsonOut({ status: 'error', message: 'ไม่พบคำถามนี้ในระบบ' });\n        }\n        var repliedAt = nowIso();\n        qaSheet.getRange(qRow, 8, 1, 3).setValues([[sanitizeCell(replyText), repliedAt, isPubFlag]]);\n        return jsonOut({ status: 'ok', repliedAt: repliedAt, isPublic: isPubFlag });\n      }\n\n      if (type === 'change_pin') {\n        var newPin = String(body.newPin || '').trim();\n        if (newPin.length < 4 || newPin.length > 20) {\n          return jsonOut({ status: 'error', message: 'รหัส PIN ใหม่ต้องมีความยาว 4–20 ตัวอักษร' });\n        }\n        PropertiesService.getScriptProperties().setProperty('ADMIN_PIN', newPin);\n        return jsonOut({ status: 'ok', message: 'เปลี่ยนรหัส PIN สำเร็จ' });\n      }\n    }\n\n    // 3) Student Actions (Require Student Auth & Passcode when enabled)\n    var stuAuth = verifyStudentAuth(ss, body.studentId, body.passcode);\n    if (!stuAuth.ok) {\n      return jsonOut({ status: 'error', code: stuAuth.code, message: stuAuth.message });\n    }\n    var stu = stuAuth.student;\n\n    if (type === 'progress') {\n      var lessonId = String(body.lessonId || '').trim();\n      var lessonsList = readSheetObjects(ss, 'Lessons').map(hydrateLessonRow);\n      var targetLesson = null;\n      for (var jl = 0; jl < lessonsList.length; jl++) {\n        if (lessonsList[jl].lessonId === lessonId) {\n          targetLesson = lessonsList[jl];\n          break;\n        }\n      }\n      if (!targetLesson || targetLesson.status === 'Draft') {\n        return jsonOut({ status: 'error', message: 'ไม่พบบทเรียนหรือบทเรียนยังไม่เผยแพร่' });\n      }\n\n      var progSheet = ss.getSheetByName('Student_Progress');\n      var progRows = readSheetObjects(ss, 'Student_Progress');\n      var existingP = null;\n      for (var ip = 0; ip < progRows.length; ip++) {\n        if (String(progRows[ip].StudentId) === String(stu.StudentId) && String(progRows[ip].LessonId) === lessonId) {\n          existingP = progRows[ip];\n          break;\n        }\n      }\n\n      // ล็อกคะแนน Pre-test ครั้งแรกไว้ฝั่งเซิร์ฟเวอร์ และเก็บคะแนน Post-test สูงสุด\n      var preScore = body.preTestScore !== undefined && body.preTestScore !== null && body.preTestScore !== '' ? Number(body.preTestScore) : '';\n      if (existingP && existingP.PreTestScore !== '' && existingP.PreTestScore !== null && existingP.PreTestScore !== undefined) {\n        preScore = Number(existingP.PreTestScore);\n      }\n\n      var incomingPost = body.postTestScore !== undefined && body.postTestScore !== null && body.postTestScore !== '' ? Number(body.postTestScore) : '';\n      var postScore = incomingPost;\n      if (existingP && existingP.PostTestScore !== '' && existingP.PostTestScore !== null && existingP.PostTestScore !== undefined) {\n        var oldPost = Number(existingP.PostTestScore);\n        postScore = incomingPost === '' ? oldPost : Math.max(oldPost, incomingPost);\n      }\n\n      var pct = Math.max(0, Math.min(100, Number(body.progressPct) || 0));\n      var quizPassed = Boolean(body.quizPassed) || (existingP && (existingP.QuizPassed === true || String(existingP.QuizPassed).toLowerCase() === 'true'));\n      var stateJson = JSON.stringify(body.state || {});\n      var pTs = nowIso();\n\n      var pRowVals = [\n        sanitizeCell(stu.StudentId),\n        sanitizeCell(lessonId),\n        pTs,\n        sanitizeCell(stu.StudentName),\n        Number(stu.StudentNo) || 1,\n        sanitizeCell(stu.ClassRoom),\n        sanitizeCell(targetLesson.title || body.lessonTitle || ''),\n        preScore,\n        postScore,\n        pct,\n        quizPassed,\n        stateJson\n      ];\n\n      if (existingP) {\n        progSheet.getRange(existingP._row, 1, 1, 12).setValues([pRowVals]);\n      } else {\n        progSheet.appendRow(pRowVals);\n      }\n      return jsonOut({ status: 'ok', timestamp: pTs, preTestScore: preScore, postTestScore: postScore });\n    }\n\n    if (type === 'submission') {\n      var sLessonId = String(body.lessonId || '').trim();\n      var allL = readSheetObjects(ss, 'Lessons').map(hydrateLessonRow);\n      var sLesson = null;\n      for (var sl = 0; sl < allL.length; sl++) {\n        if (allL[sl].lessonId === sLessonId) {\n          sLesson = allL[sl];\n          break;\n        }\n      }\n      if (!sLesson || sLesson.status === 'Draft') {\n        return jsonOut({ status: 'error', message: 'ไม่พบบทเรียนที่ต้องการส่งงาน' });\n      }\n      if (sLesson.status === 'Closed') {\n        return jsonOut({ status: 'error', message: 'บทเรียนนี้ปิดรับส่งงานแล้ว' });\n      }\n\n      var subSheetS = ss.getSheetByName('Submissions');\n      var subRowsS = readSheetObjects(ss, 'Submissions');\n      var existingSub = null;\n      for (var es = 0; es < subRowsS.length; es++) {\n        if (String(subRowsS[es].StudentId) === String(stu.StudentId) && String(subRowsS[es].LessonId) === sLessonId) {\n          existingSub = subRowsS[es];\n          break;\n        }\n      }\n      if (existingSub && Number(existingSub.TeacherStars) > 0) {\n        return jsonOut({ status: 'error', message: 'ครูตรวจให้ดาวงานนี้แล้ว ไม่สามารถแก้ไขส่งทับได้' });\n      }\n\n      var answerText = String(body.answerText || '');\n      var fileUrl = existingSub ? String(existingSub.FileUrl || '') : '';\n      var driveFileId = existingSub ? String(existingSub.DriveFileId || '') : '';\n\n      if (body.imageBase64) {\n        var rawB64 = String(body.imageBase64);\n        var mimeType = String(body.imageMime || 'image/jpeg').toLowerCase();\n        var dataUrlMatch = rawB64.match(/^data:(image\\/[a-zA-Z0-9+.-]+);base64,(.+)$/);\n        if (dataUrlMatch) {\n          mimeType = dataUrlMatch[1].toLowerCase();\n          rawB64 = dataUrlMatch[2];\n        }\n        if (mimeType.indexOf('image/') !== 0) {\n          return jsonOut({ status: 'error', message: 'อนุญาตให้อัปโหลดเฉพาะไฟล์รูปภาพเท่านั้น' });\n        }\n\n        var decoded = Utilities.base64Decode(rawB64);\n        if (decoded.length > 2 * 1024 * 1024) {\n          return jsonOut({ status: 'error', message: 'ขนาดไฟล์รูปภาพใหญ่เกินกำหนด (สูงสุด 2MB)' });\n        }\n\n        // ค้นหาหรือสร้างโฟลเดอร์ Google Drive\n        var folders = DriveApp.getFoldersByName(DRIVE_FOLDER_NAME);\n        var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(DRIVE_FOLDER_NAME);\n\n        // ย้ายไฟล์รูปเก่าของงานนี้ลงถังขยะเพื่อป้องกันไฟล์ขยะล้น Drive\n        if (driveFileId) {\n          try {\n            var oldFile = DriveApp.getFileById(driveFileId);\n            oldFile.setTrashed(true);\n          } catch (_) {\n            // ข้ามหากไฟล์เดิมถูกลบไปแล้วหรือไม่มีสิทธิ์\n          }\n        }\n\n        var ext = mimeType === 'image/png' ? 'png' : (mimeType === 'image/webp' ? 'webp' : 'jpg');\n        var rawFileName = stu.ClassRoom + '_' + stu.StudentNo + '_' + stu.StudentName + '_' + sLessonId + '.' + ext;\n        var cleanFileName = rawFileName.replace(/[\\\\/:*?\"<>|]/g, '-');\n        var blob = Utilities.newBlob(decoded, mimeType, cleanFileName);\n        var newFile = folder.createFile(blob);\n\n        try {\n          newFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);\n        } catch (_) {\n          // บัญชี Google Workspace ของโรงเรียนบางแห่งอาจจำกัดการแชร์ภายนอก\n        }\n\n        fileUrl = newFile.getUrl();\n        driveFileId = newFile.getId();\n      }\n\n      var isLate = sLesson.dueDate ? isLateThailand(sLesson.dueDate) : false;\n      var sTs = nowIso();\n      var subVals = [\n        sanitizeCell(stu.StudentId),\n        sanitizeCell(sLessonId),\n        sTs,\n        sanitizeCell(stu.StudentName),\n        Number(stu.StudentNo) || 1,\n        sanitizeCell(stu.ClassRoom),\n        sanitizeCell(answerText),\n        sanitizeCell(fileUrl),\n        sanitizeCell(driveFileId),\n        isLate,\n        existingSub ? (Number(existingSub.TeacherStars) || 0) : 0,\n        existingSub ? sanitizeCell(existingSub.TeacherFeedback || '') : ''\n      ];\n\n      if (existingSub) {\n        subSheetS.getRange(existingSub._row, 1, 1, 12).setValues([subVals]);\n      } else {\n        subSheetS.appendRow(subVals);\n      }\n\n      return jsonOut({\n        status: 'ok',\n        timestamp: sTs,\n        fileUrl: fileUrl,\n        driveFileId: driveFileId,\n        isLate: isLate\n      });\n    }\n\n    if (type === 'certificate') {\n      var cLessonId = String(body.lessonId || '').trim();\n      var certSheet = ss.getSheetByName('Certificates');\n      var certRowsC = readSheetObjects(ss, 'Certificates');\n      var existingCert = null;\n      var existingCodes = {};\n      for (var ec = 0; ec < certRowsC.length; ec++) {\n        existingCodes[String(certRowsC[ec].CertId || '').toUpperCase()] = true;\n        if (String(certRowsC[ec].StudentId) === String(stu.StudentId) && String(certRowsC[ec].LessonId) === cLessonId) {\n          existingCert = certRowsC[ec];\n        }\n      }\n      if (existingCert) {\n        return jsonOut({\n          status: 'ok',\n          certId: String(existingCert.CertId),\n          issuedAt: String(existingCert.IssuedAt),\n          existing: true\n        });\n      }\n\n      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';\n      var certCode = String(body.certId || '').trim().toUpperCase();\n      if (!/^CERT-[A-Z0-9]{6}$/.test(certCode) || existingCodes[certCode]) {\n        do {\n          var suffix = '';\n          for (var ch = 0; ch < 6; ch++) {\n            suffix += chars.charAt(Math.floor(Math.random() * chars.length));\n          }\n          certCode = 'CERT-' + suffix;\n        } while (existingCodes[certCode]);\n      }\n\n      var issuedAt = nowIso();\n      certSheet.appendRow([\n        certCode,\n        issuedAt,\n        sanitizeCell(stu.StudentId),\n        sanitizeCell(stu.StudentName),\n        Number(stu.StudentNo) || 1,\n        sanitizeCell(stu.ClassRoom),\n        sanitizeCell(cLessonId),\n        sanitizeCell(body.lessonTitle || '')\n      ]);\n      return jsonOut({\n        status: 'ok',\n        certId: certCode,\n        issuedAt: issuedAt,\n        existing: false\n      });\n    }\n\n    if (type === 'ask_question') {\n      var qLessonId = String(body.lessonId || '').trim();\n      var qText = String(body.questionText || '').trim();\n      if (!qText) {\n        return jsonOut({ status: 'error', message: 'กรุณาพิมพ์คำถามก่อนส่ง' });\n      }\n      var qaSheetA = ss.getSheetByName('Questions_QA');\n      var qIdNew = 'Q-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);\n      var qTs = nowIso();\n      var rowQ = [\n        qIdNew,\n        qTs,\n        sanitizeCell(stu.StudentId),\n        sanitizeCell(stu.StudentName),\n        sanitizeCell(stu.ClassRoom),\n        sanitizeCell(qLessonId),\n        sanitizeCell(qText),\n        '',\n        '',\n        false\n      ];\n      qaSheetA.appendRow(rowQ);\n      return jsonOut({\n        status: 'ok',\n        question: {\n          QuestionId: qIdNew,\n          Timestamp: qTs,\n          StudentId: String(stu.StudentId),\n          StudentName: String(stu.StudentName),\n          ClassRoom: String(stu.ClassRoom),\n          LessonId: qLessonId,\n          QuestionText: qText,\n          TeacherReply: '',\n          RepliedAt: '',\n          IsPublic: false\n        }\n      });\n    }\n\n    return jsonOut({ status: 'error', message: 'ไม่รู้จักประเภทคำสั่ง: ' + type });\n  } catch (err) {\n    return jsonOut({\n      status: 'error',\n      message: err && err.message ? err.message : 'เกิดข้อผิดพลาดในการบันทึกข้อมูล'\n    });\n  } finally {\n    try {\n      lock.releaseLock();\n    } catch (_) {}\n  }\n}\n";
 
     // =========================================================================
     // Embedded Pure-JS QR Code Generator (ISO/IEC 18004 Byte Mode, V1-V15 ECC-L)
@@ -1917,13 +1929,13 @@
             <div class="empty-icon">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
-            <h2>ยังไม่มีรายชื่อนักเรียนในระบบ</h2>
-            <p style="color:var(--text-muted);max-width:520px;">
-              ห้องเรียนออนไลน์เริ่มต้นด้วยสถานะสะอาดว่างเปล่า หากคุณเป็นนักเรียน กรุณารอคุณครูเพิ่มรายชื่อ หรือหากคุณคือ <strong>ครูพี</strong> สามารถไปลงทะเบียนนักเรียนหรือเชื่อมต่อ Google Sheets ได้ทันที
+            <h2>ยังไม่มีรายชื่อนักเรียน</h2>
+            <p style="color:var(--text-muted);max-width:420px;">
+              กรุณารอครูพีเพิ่มรายชื่อ หรือเข้าสู่หลังบ้านเพื่อจัดการรายชื่อ
             </p>
             <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;margin-top:0.4rem;">
-              <button type="button" class="btn btn-primary" id="btn-goto-roster">ไปลงทะเบียนนักเรียน (หลังบ้านครูพี)</button>
-              ${state.gasUrl ? '<button type="button" class="btn btn-secondary" id="btn-retry-cloud-login">ดึงรายชื่อจาก Google Sheets</button>' : ''}
+              <button type="button" class="btn btn-primary" id="btn-goto-roster">ลงทะเบียนนักเรียน</button>
+              ${state.gasUrl ? '<button type="button" class="btn btn-secondary" id="btn-retry-cloud-login">รีเฟรชรายชื่อ</button>' : ''}
             </div>
           </div>
         `;
@@ -1963,7 +1975,6 @@
               <div>
                 <span class="tag tag-cyan">ขั้นตอนที่ 1 / 3</span>
                 <h1 style="font-size:1.45rem;margin-top:0.35rem;">เลือกระดับชั้น / ห้องเรียนของคุณ</h1>
-                <p style="color:var(--text-muted);font-size:0.92rem;">ไม่ต้องพิมพ์ชื่อเอง กดเลือกห้องเรียนที่หนูอยู่ได้เลยครับ</p>
               </div>
               ${state.announcements.passcodeRequired ? '<span class="tag tag-gold">🔒 เปิดโหมดรหัสยืนยันตัวตนนักเรียน</span>' : ''}
             </div>
@@ -2297,7 +2308,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
             <div>
               <h2 style="font-size:1.25rem;">📅 ปฏิทินการเรียน &amp; ตารางสอนประจำสัปดาห์</h2>
-              <p style="font-size:0.86rem;color:var(--text-muted);">แสดงเฉพาะตารางสอนของชั้น ${escHtml(stu.ClassRoom)}</p>
+              <p style="font-size:0.86rem;color:var(--text-muted);">ชั้น ${escHtml(stu.ClassRoom)}</p>
             </div>
             <button type="button" class="btn btn-gold btn-sm" id="btn-copy-timetable">📋 คัดลอกตารางเรียนส่งผู้ปกครอง</button>
           </div>
@@ -2391,7 +2402,6 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
             <div>
               <h1 style="font-size:1.35rem;">📚 บทเรียนออนไลน์แยกรายชั่วโมง</h1>
-              <p style="font-size:0.88rem;color:var(--text-muted);">เรียนตามลำดับขั้นตอนเพื่อสะสมความคืบหน้าและรับใบประกาศนียบัตร</p>
             </div>
             <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
               ${subjects.map(sub => `
@@ -2722,8 +2732,8 @@
               ${lesson.enablePreTest && info.hasQuiz ? `
                 <div class="step-box" style="border-color:rgba(168,85,247,0.38);">
                   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-                    <strong>🧪 แบบทดสอบก่อนเรียน (Pre-test — ทำได้ 1 ครั้งเพื่อวัดพื้นฐาน)</strong>
-                    ${info.preDone ? `<span class="tag tag-emerald">คะแนนก่อนเรียน: <span class="num-font">${escHtml(pr.PreTestScore)}%</span> (ล็อกผลแล้ว)</span>` : '<span class="tag tag-gold">กรุณาทำก่อนเริ่มศึกษาบทเรียน</span>'}
+                    <strong>🧪 แบบทดสอบก่อนเรียน (Pre-test)</strong>
+                    ${info.preDone ? `<span class="tag tag-emerald">คะแนนก่อนเรียน: <span class="num-font">${escHtml(pr.PreTestScore)}%</span></span>` : '<span class="tag tag-gold">กรุณาทำก่อนเริ่มเรียน</span>'}
                   </div>
                   ${!info.preDone ? `
                     <form id="form-pretest" style="margin-top:0.85rem;">
@@ -2886,11 +2896,11 @@
                     ${lesson.dueDate && isPastDueDate(lesson.dueDate) ? '<div class="tag tag-gold" style="margin-bottom:0.75rem;">⏰ เลยวันกำหนดส่งแล้ว — ยังส่งงานได้ตามปกติ (ระบบจะติดป้าย "ส่งช้า")</div>' : ''}
                     <form id="form-submission">
                       <div class="form-group">
-                        <label class="form-label" for="input-sub-answer">สรุปสิ่งที่ได้เรียนรู้ หรือพิมพ์คำตอบท้ายชั่วโมง (บันทึกร่างอัตโนมัติ)</label>
+                        <label class="form-label" for="input-sub-answer">คำตอบ / สรุปความรู้</label>
                         <textarea id="input-sub-answer" class="form-textarea" placeholder="พิมพ์คำตอบหรือสิ่งที่หนูเข้าใจจากบทเรียนนี้...">${escHtml(initialAnswer)}</textarea>
                       </div>
                       <div class="form-group">
-                        <label class="form-label" for="input-sub-file">แนบรูปถ่ายใบงาน / สมุด (ระบบย่อขนาดให้อัตโนมัติก่อนส่ง)</label>
+                        <label class="form-label" for="input-sub-file">แนบรูปถ่ายใบงาน / สมุด</label>
                         <input type="file" id="input-sub-file" class="form-input" accept="image/*" />
                         <div id="sub-img-preview-wrap" style="margin-top:0.6rem;"></div>
                       </div>
@@ -2904,7 +2914,7 @@
               <!-- Cloud Q&A Box -->
               <div class="step-box">
                 <strong style="display:block;margin-bottom:0.65rem;">🙋 สงสัย / ถามครูพี (Q&amp;A ประจำบทเรียน)</strong>
-                ${lessonQAs.length === 0 ? '<p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.75rem;">ยังไม่มีคำถามในบทเรียนนี้ หากสงสัยตรงไหนพิมพ์ถามครูพีด้านล่างได้เลยครับ</p>' : `
+                ${lessonQAs.length === 0 ? '<p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.75rem;">ยังไม่มีคำถามในบทเรียนนี้</p>' : `
                   <div style="display:flex;flex-direction:column;gap:0.55rem;margin-bottom:0.85rem;">
                     ${lessonQAs.map(q => `
                       <div style="padding:0.75rem;border-radius:11px;background:var(--bg-elevated);border:1px solid var(--border-glass);">
@@ -3248,14 +3258,13 @@
 
       container.innerHTML = `
         <div class="glass-card" style="margin-bottom:1.25rem;">
-          <h1 style="font-size:1.35rem;margin-bottom:0.25rem;">🏆 ใบประกาศนียบัตรของ ${escHtml(stu.StudentName)}</h1>
-          <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1rem;">ปลดล็อกอัตโนมัติเมื่อเรียนจบบทเรียนครบทุกขั้นตอนที่เปิดใช้งาน 100%</p>
+          <h1 style="font-size:1.35rem;margin-bottom:0.85rem;">🏆 ใบประกาศนียบัตรของ ${escHtml(stu.StudentName)}</h1>
 
           ${unlockedList.length === 0 ? `
             <div class="empty-state" style="padding:1.8rem 1rem;">
               <div class="empty-icon">🎓</div>
               <h3>ยังไม่มีใบประกาศนียบัตรที่ปลดล็อก</h3>
-              <p style="color:var(--text-muted);">เรียนบทเรียนออนไลน์ให้ครบ 100% เพื่อรับใบประกาศนียบัตรสีทองฉบับแรกได้เลยครับ</p>
+              <p style="color:var(--text-muted);">เรียนจบบทเรียนครบ 100% เพื่อรับใบประกาศนียบัตร</p>
               <button type="button" class="btn btn-primary btn-sm" id="btn-cert-goto-lessons">ไปเรียนต่อกันเลย →</button>
             </div>
           ` : `
@@ -3288,10 +3297,9 @@
           </div>
 
           <div class="glass-card">
-            <h2 style="font-size:1.2rem;margin-bottom:0.35rem;">🔎 ตรวจสอบรหัสใบประกาศนียบัตร</h2>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.9rem;">กรอกรหัส <span class="num-font">CERT-XXXXXX</span> เพื่อตรวจสอบความถูกต้องกับฐานข้อมูล</p>
+            <h2 style="font-size:1.2rem;margin-bottom:0.85rem;">🔎 ตรวจสอบรหัสใบประกาศนียบัตร</h2>
             <form id="form-verify-cert" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <input type="text" id="input-verify-cert-id" class="form-input num-font" style="flex:1;min-width:170px;text-transform:uppercase;" placeholder="เช่น CERT-A7K9P2" required />
+              <input type="text" id="input-verify-cert-id" class="form-input num-font" style="flex:1;min-width:170px;text-transform:uppercase;" placeholder="รหัสใบประกาศ เช่น CERT-A7K9P2" required />
               <button type="submit" class="btn btn-primary" id="btn-verify-cert">ตรวจสอบรหัส</button>
             </form>
             <div id="verify-cert-result" style="margin-top:0.9rem;"></div>
@@ -3531,11 +3539,7 @@
       if (!state.adminUnlocked) {
         container.innerHTML = `
           <div class="glass-card" style="max-width:460px;margin:1.5rem auto;">
-            <span class="tag tag-indigo">Teacher Admin Panel</span>
-            <h1 style="font-size:1.45rem;margin-top:0.5rem;">🔐 เข้าสู่ระบบหลังบ้านสำหรับครูพี</h1>
-            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.25rem;">
-              ${state.gasUrl ? 'ระบบเชื่อมต่อ Cloud อยู่ — รหัส PIN จะถูกตรวจสอบฝั่งเซิร์ฟเวอร์ (ค่าเริ่มต้น: 1234)' : 'โหมดออฟไลน์ — รหัส PIN เริ่มต้นคือ 1234 (เปลี่ยนได้ในแท็บ 4)'}
-            </p>
+            <h1 style="font-size:1.45rem;">🔐 เข้าสู่ระบบหลังบ้านสำหรับครูพี</h1>
             <form id="form-admin-unlock" style="margin-top:1rem;">
               <div class="form-group">
                 <label class="form-label" for="input-admin-pin">รหัส PIN ครู</label>
@@ -3565,7 +3569,7 @@
                 applyAdminCloudData(res);
                 state.adminUnlocked = true;
                 state.adminPin = pin;
-                showToast('เข้าสู่ระบบหลังบ้านและดึงข้อมูลล่าสุดจาก Cloud แล้ว', 'success');
+                showToast('เข้าสู่ระบบหลังบ้านสำเร็จ', 'success');
                 renderApp();
               } catch (err) {
                 errEl.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: ' + err.message;
@@ -3574,13 +3578,13 @@
             } else {
               const localPin = SafeStore.getLocal(STORE_KEYS.adminPin, '1234');
               if (pin !== localPin) {
-                errEl.textContent = 'รหัส PIN ไม่ถูกต้อง (ค่าเริ่มต้นคือ 1234)';
+                errEl.textContent = 'รหัส PIN ไม่ถูกต้อง';
                 errEl.classList.remove('hidden');
                 return;
               }
               state.adminUnlocked = true;
               state.adminPin = pin;
-              showToast('ปลดล็อกหลังบ้านครูพีสำเร็จ (โหมดออฟไลน์)', 'success');
+              showToast('เข้าสู่ระบบหลังบ้านสำเร็จ', 'success');
               renderApp();
             }
           });
@@ -3673,7 +3677,7 @@
             <h2 style="font-size:1.15rem;margin-bottom:0.75rem;">📢 ประกาศด่วนหน้าแรก</h2>
             <form id="form-admin-announcement">
               <div class="form-group">
-                <label class="form-label" for="input-ann-text">ข้อความประกาศสำคัญถึงนักเรียนและผู้ปกครอง (เว้นว่างเพื่อซ่อนแถบประกาศ)</label>
+                <label class="form-label" for="input-ann-text">ข้อความประกาศ</label>
                 <textarea id="input-ann-text" class="form-textarea" placeholder="เช่น พรุ่งนี้ให้นักเรียนชั้น ป.4 เตรียมอุปกรณ์วาดภาพมาด้วยนะครับ">${escHtml(state.announcements.announcement || '')}</textarea>
               </div>
               <button type="submit" class="btn btn-secondary">บันทึกประกาศลงเครื่อง</button>
@@ -3900,17 +3904,17 @@
               <div class="form-group">
                 <label class="form-label" for="lsn-status">สถานะบทเรียน</label>
                 <select id="lsn-status" class="form-select">
-                  <option value="Draft" ${editLesson && editLesson.status === 'Draft' ? 'selected' : ''}>ร่าง (Draft — นักเรียนยังไม่เห็น)</option>
+                  <option value="Draft" ${editLesson && editLesson.status === 'Draft' ? 'selected' : ''}>ฉบับร่าง (Draft)</option>
                   <option value="Published" ${!editLesson || editLesson.status === 'Published' ? 'selected' : ''}>เผยแพร่ (Published)</option>
                   <option value="Closed" ${editLesson && editLesson.status === 'Closed' ? 'selected' : ''}>ปิดรับส่งงาน (Closed)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="lsn-due">วันกำหนดส่ง (ไม่บังคับ — ตัดรอบ 23:59 น.)</label>
+                <label class="form-label" for="lsn-due">วันกำหนดส่ง</label>
                 <input type="date" id="lsn-due" class="form-input num-font" value="${escHtml(editLesson ? editLesson.dueDate : '')}" />
               </div>
               <div class="form-group">
-                <label class="form-label" for="lsn-minsec">เวลาศึกษาขั้นต่ำ (วินาที, 0 = ไม่บังคับ)</label>
+                <label class="form-label" for="lsn-minsec">เวลาศึกษาขั้นต่ำ (วินาที)</label>
                 <input type="number" id="lsn-minsec" class="form-input num-font" min="0" value="${escHtml(editLesson ? editLesson.minStudySec : 0)}" />
               </div>
             </div>
@@ -4017,7 +4021,7 @@
         const listEl = document.getElementById('quiz-builder-list');
         if (!listEl) return;
         if (state.lessonDraftQuestions.length === 0) {
-          listEl.innerHTML = '<p style="font-size:0.85rem;color:var(--text-muted);">ยังไม่มีข้อสอบ (หากไม่เพิ่มข้อสอบ ระบบจะข้ามขั้นตอนแบบทดสอบให้อัตโนมัติ)</p>';
+          listEl.innerHTML = '<p style="font-size:0.85rem;color:var(--text-muted);">ยังไม่มีข้อสอบ</p>';
           return;
         }
         listEl.innerHTML = state.lessonDraftQuestions.map((q, idx) => `
@@ -4044,7 +4048,7 @@
                 </select>
               </div>
               <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">คำอธิบายเฉลยสั้นๆ (แสดงเมื่อตอบผิด)</label>
+                <label class="form-label">คำอธิบายเฉลย</label>
                 <input type="text" class="form-input" data-q-field="explanation" data-q-idx="${idx}" placeholder="เช่น เพราะ..." value="${escHtml(q.explanation || '')}" />
               </div>
             </div>
@@ -4504,7 +4508,7 @@
                   ${isSafeHttpUrl(sb.FileUrl) ? `<a href="${escHtml(sb.FileUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">เปิดดูรูปต้นฉบับใน Google Drive ↗</a>` : ''}
                 </div>
               ` : ''}
-            ` : '<div class="tag tag-muted" style="margin-bottom:0.9rem;">นักเรียนยังไม่ได้ส่งงานในขั้นตอนที่ 3 (ครูสามารถให้ดาว/คำชมล่วงหน้าได้)</div>'}
+            ` : '<div class="tag tag-muted" style="margin-bottom:0.9rem;">ยังไม่มีการส่งงาน</div>'}
 
             <form id="form-teacher-feedback">
               <div class="form-group">
@@ -4600,7 +4604,7 @@
             <h2 style="font-size:1.15rem;margin-bottom:0.65rem;">☁️ เชื่อมต่อ Google Apps Script Web App</h2>
             <form id="form-gas-url">
               <div class="form-group">
-                <label class="form-label" for="input-gas-url">Web App URL (ลงท้ายด้วย /exec)</label>
+                <label class="form-label" for="input-gas-url">Web App URL</label>
                 <input type="url" id="input-gas-url" class="form-input num-font" placeholder="https://script.google.com/macros/s/.../exec" value="${escHtml(state.gasUrl)}" />
               </div>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -4612,8 +4616,7 @@
 
             <hr style="border:0;border-top:1px solid var(--border-glass);margin:1rem 0;" />
 
-            <h3 style="font-size:1rem;margin-bottom:0.45rem;">🔗 ลิงก์ห้องเรียนสำหรับส่งให้นักเรียน / ผู้ปกครอง</h3>
-            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.55rem;">ส่งลิงก์นี้ลงกลุ่ม LINE เมื่อนักเรียนเปิดจากมือถือ เว็บจะเชื่อมต่อ Google Sheets ของครูให้อัตโนมัติทันที</p>
+            <h3 style="font-size:1rem;margin-bottom:0.55rem;">🔗 ลิงก์ห้องเรียนสำหรับส่งให้นักเรียน / ผู้ปกครอง</h3>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
               <input type="text" id="input-share-student-url" class="form-input num-font" style="flex:1;min-width:200px;" readonly value="${escHtml(studentShareLink || 'กรุณาบันทึก Web App URL ด้านบนก่อน')}" />
               <button type="button" class="btn btn-gold btn-sm" id="btn-copy-student-link" ${studentShareLink ? '' : 'disabled'}>📋 คัดลอกลิงก์ห้องเรียน</button>
@@ -4648,35 +4651,7 @@
             </form>
           </div>
         </div>
-
-        <div class="glass-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-            <div>
-              <h2 style="font-size:1.18rem;">📜 โค้ดฝั่งเซิร์ฟเวอร์ Code.gs &amp; คู่มือติดตั้งทีละขั้นตอน</h2>
-              <p style="font-size:0.84rem;color:var(--text-muted);">สร้างชีตทั้ง 8 แท็บและโฟลเดอร์ Google Drive ให้อัตโนมัติเมื่อเชื่อมต่อครั้งแรก</p>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-copy-codegs">📋 คัดลอกโค้ด Code.gs ทั้งหมด</button>
-          </div>
-
-          <ol style="padding-left:1.35rem;font-size:0.88rem;color:var(--text-soft);margin-bottom:0.9rem;line-height:1.75;">
-            <li>สร้างไฟล์ <strong>Google Sheets</strong> ใหม่ใน Google Drive ของคุณครู</li>
-            <li>ไปที่เมนู <strong>ส่วนขยาย (Extensions) → Apps Script</strong></li>
-            <li>ลบโค้ดเดิมออกให้หมด กดปุ่ม <strong>"คัดลอกโค้ด Code.gs ทั้งหมด"</strong> ด้านล่างแล้ววางทับ จากนั้นกด <strong>บันทึก (Ctrl+S)</strong></li>
-            <li>กดปุ่ม <strong>ทำให้ใช้งานได้ (Deploy) → การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong></li>
-            <li>คลิกไอคอนเฟือง เลือกประเภท <strong>เว็บแอป (Web app)</strong> แล้วตั้งค่า:
-              <ul>
-                <li>ดำเนินการในฐานะ (Execute as): <strong>ฉัน (Me)</strong></li>
-                <li>ผู้ที่มีสิทธิ์เข้าถึง (Who has access): <strong>ทุกคน (Anyone)</strong></li>
-              </ul>
-            </li>
-            <li>กด <strong>ทำให้ใช้งานได้ (Deploy)</strong> ยืนยันสิทธิ์ (Authorize access) แล้วคัดลอก <strong>Web App URL</strong> มาวางในช่องด้านบนและกดทดสอบการเชื่อมต่อ</li>
-          </ol>
-
-          <pre class="code-pre" id="codegs-viewer"></pre>
-        </div>
       `;
-
-      document.getElementById('codegs-viewer').textContent = EMBEDDED_CODE_GS;
 
       document.getElementById('form-gas-url').onsubmit = (e) => {
         e.preventDefault();
@@ -4839,15 +4814,6 @@
           showToast('เปลี่ยนรหัส PIN หลังบ้านเรียบร้อยแล้ว!', 'success');
         });
       };
-
-      document.getElementById('btn-copy-codegs').onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(EMBEDDED_CODE_GS);
-          showToast('คัดลอกโค้ด Code.gs ทั้งหมดแล้ว!', 'success');
-        } catch (_) {
-          showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกในกล่องโค้ด', 'error');
-        }
-      };
     }
 
     // Admin Tab 5: Student Roster & Bulk Paste & Passcode Toggle
@@ -4889,7 +4855,6 @@
           <label class="switch-row">
             <div>
               <div style="font-weight:700;">🔒 บังคับกรอกรหัสยืนยันตัวตนของนักเรียน (Student Passcode)</div>
-              <div style="font-size:0.82rem;color:var(--text-muted);">เมื่อเปิดโหมดนี้ นักเรียนทุกคนต้องมี Passcode ในระบบ (หากช่อง Passcode ของใครว่างไว้ ระบบจะไม่อนุญาตให้เข้าเรียน)</div>
             </div>
             <span class="toggle-switch">
               <input type="checkbox" id="toggle-passcode-mode" ${state.announcements.passcodeRequired ? 'checked' : ''} />
@@ -4917,8 +4882,8 @@
                 <input type="text" id="stu-name" class="form-input" placeholder="เช่น เด็กชายใจดี รักเรียน" value="${escHtml(editStu ? editStu.StudentName : '')}" required />
               </div>
               <div class="form-group">
-                <label class="form-label" for="stu-pass">รหัสยืนยันตัวตน (Passcode เช่น วันเดือนเกิด 0509)</label>
-                <input type="text" id="stu-pass" class="form-input num-font" placeholder="ไม่บังคับหากปิดโหมด Passcode" value="${escHtml(editStu ? (editStu.Passcode || '') : '')}" />
+                <label class="form-label" for="stu-pass">รหัสยืนยันตัวตน (Passcode)</label>
+                <input type="text" id="stu-pass" class="form-input num-font" placeholder="เช่น 0509" value="${escHtml(editStu ? (editStu.Passcode || '') : '')}" />
               </div>
               <div style="display:flex;gap:0.5rem;">
                 <button type="submit" class="btn btn-primary">${editStu ? 'บันทึกการแก้ไข' : 'เพิ่มนักเรียน'}</button>
@@ -4935,7 +4900,7 @@
                 <input type="text" id="bulk-class" class="form-input" placeholder="เช่น ป.4/1" required />
               </div>
               <div class="form-group">
-                <label class="form-label" for="bulk-lines">วางรายชื่อบรรทัดละ 1 คน (รองรับรูปแบบ: <code>ชื่อ-นามสกุล</code> หรือ <code>ชื่อ-นามสกุล, รหัส</code>)</label>
+                <label class="form-label" for="bulk-lines">วางรายชื่อ (บรรทัดละ 1 คน)</label>
                 <textarea id="bulk-lines" class="form-textarea" placeholder="เด็กชายสมชาย ใจดี, 0105&#10;เด็กหญิงสมหญิง รักเรียน, 1408"></textarea>
               </div>
               <button type="submit" class="btn btn-gold">นำเข้ารายชื่อเข้าห้องเรียน ✓</button>
